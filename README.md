@@ -1,60 +1,34 @@
-sql-- ================================================
--- Superstore Sales Analysis
--- Tool: SQL Server Management Studio
--- Dataset: Superstore Sales (Kaggle)
--- Author: Neelima Polagoni
--- ================================================
 
--- 1. Total Revenue
-SELECT SUM(Sales) AS Total_Revenue
-FROM train
+# Superstore Sales Analysis - SQL
 
--- 2. Sales by Region
-SELECT Region, 
-       SUM(Sales) AS Total_Sales
-FROM train
-GROUP BY Region
-ORDER BY Total_Sales DESC
+## Project Overview
+SQL analysis of Superstore sales data using SQL Server Management Studio (SSMS),
+exploring revenue trends, customer behavior, and product performance
+across 4 years of data.
 
--- 3. Top 5 Customers by Sales
-SELECT TOP 5 Customer_Name,
-       SUM(Sales) AS Total_Sales
-FROM train
-GROUP BY Customer_Name
-ORDER BY Total_Sales DESC
+## Tools Used
+- SQL Server Management Studio (SSMS)
+- SQL (Aggregations, GROUP BY, ORDER BY, Date Functions)
 
--- 4. Sales by Category
-SELECT Category,
-       SUM(Sales) AS Total_Sales
-FROM train
-GROUP BY Category
-ORDER BY Total_Sales DESC
+## Key Findings
+- Total Revenue: **$2,261,537**
+- **West region** had the highest sales ($710,219)
+- **Technology** was the top selling category ($827,455)
+- **Phones** were the top selling sub-category ($327,782)
+- **Sean Miller** was the top customer ($25,043)
+- **November** consistently had the highest sales across all years
+- **November 2018** was the best single month ($117,938)
+- **Standard Class** was the most used shipping method ($1,340,831)
 
--- 5. Sales by Month
-SELECT MONTH(Order_Date) AS Month,
-       SUM(Sales) AS Total_Sales
-FROM train
-GROUP BY MONTH(Order_Date)
-ORDER BY Month ASC
+## Queries Included
+1. Total Revenue
+2. Sales by Region
+3. Top 5 Customers by Sales
+4. Sales by Category
+5. Sales by Month
+6. Top 10 Sub-Categories by Sales
+7. Sales by Ship Mode
+8. Sales by Year and Month
 
--- 6. Top 10 Sub-Categories by Sales
-SELECT TOP 10 Sub_Category,
-       SUM(Sales) AS Total_Sales
-FROM train
-GROUP BY Sub_Category
-ORDER BY Total_Sales DESC
-
--- 7. Sales by Ship Mode
-SELECT Ship_Mode,
-       SUM(Sales) AS Total_Sales
-FROM train
-GROUP BY Ship_Mode
-ORDER BY Total_Sales DESC
-
--- 8. Sales by Year and Month
-SELECT YEAR(Order_Date) AS Year,
-       MONTH(Order_Date) AS Month,
-       SUM(Sales) AS Total_Sales
-FROM train
-GROUP BY YEAR(Order_Date), MONTH(Order_Date)
-ORDER BY Year ASC, Month ASC
+## Results Preview
+![Results](results.png)
